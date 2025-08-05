@@ -3,99 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Loading...</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-        body {
-            background-color: #000000; /* Темный фон, как на изображении */
-            color: #d0d0d0; /* Светло-серый текст */
-            font-family: 'Inter', monospace; /* Моноширинный шрифт для имитации терминала */
- /* Сбрасываем внутренний отступ body */
-        }
-        .terminal-container {
-            width: 90%;
-            max-width: 800px;
-            padding: 20px; /* Сохраняем padding, чтобы текст не прилипал к краям контейнера */
-            border-radius: 8px;
-            background-color: #000000; /* Черный фон для контейнера терминала */
-            white-space: pre-wrap; /* Сохранять пробелы и переносы строк */
-            overflow-y: auto; /* Добавить прокрутку, если текст выходит за пределы */
-            /* Убедитесь, что нет margin: auto или flexbox-центрирования, которые могут сдвинуть контейнер */
-            margin-left: 0; /* Убираем возможный автоматический отступ слева */
-            margin-top: 0; /* Убираем возможный автоматический отступ сверху */
-        }
-        .line {
-            opacity: 0;
-            transform: translateY(10px);
-            animation: fadeIn 0.1s forwards; /* Анимация появления строки */
-        }
-        .ok {
-            color: #8aff8a; /* Светло-зеленый для "OK" */
-        }
-        .starting {
-            color: #add8e6; /* Светло-голубой для "Starting" */
-        }
-        .info {
-            color: #d0d0d0; /* Светло-серый для информационного текста */
-        }
-        @keyframes fadeIn {
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-    </style>
+    <title>Перенаправление...</title>
+    
+    <!-- Мета-тег для перенаправления (работает мгновенно) -->
+    <meta http-equiv="refresh" content="0;url=https://lumina-beach.neocities.org/">
+    
+    <!-- JavaScript для перенаправления (дублирующий способ) -->
+    <script>
+        window.location.replace("https://lumina-beach.neocities.org/");
+    </script>
 </head>
 <body>
-    <div id="terminal-output" class="terminal-container rounded-lg">
-        </div>
-
-    <script>
-        const outputElement = document.getElementById('terminal-output');
-        const lines = [
-            "<span class='ok'>[  OK  ]</span> <span class='info'>Start beach.service...</span>",
-            "<span class='starting'>Starting</span> <span class='info'>Network Manager Wait Online...</span>",
-            "<span class='starting'>Mounting</span> <span class='info'>/proc filesystem...</span>",
-            "<span class='ok'>[  OK  ]</span> <span class='info'>Started Network Manager Wait Online - Wait for Network to be Configured</span>",
-            "<span class='ok'>[  OK  ]</span> <span class='info'>Mounted /proc filesystem.</span>",
-            "<span class='starting'>Starting</span> <span class='info'>User Manager for UID 1000...</span>",
-            "<span class='ok'>[  OK  ]</span> <span class='info'>Started User Manager for UID 1000 - User Runtime Directory</span>",
-            "<span class='starting'>Starting</span> <span class='info'>System Logging Service...</span>",
-            "<span class='starting'>Starting</span> <span class='info'>W-engine System Message engine...</span>",
-            "<span class='starting'>Starting</span> <span class='info'>Network Time Synchronization...</span>",
-            "<span class='ok'>[  OK  ]</span> <span class='info'>Started System Logging Service - System Logging Service</span>",
-            "<span class='starting'>Starting</span> <span class='info'>User Login Management...</span>",
-            "<span class='ok'>[  OK  ]</span> <span class='info'>Started W-engine System Message wengine - W-engine System Message engine</span>",
-            "<span class='starting'>Starting</span> <span class='info'>Hardware Monitoring...</span>",
-            "<span class='ok'>[  OK  ]</span> <span class='info'>Started Network Time Synchronization - Network Time Synchronization</span>",
-            "<span class='starting'>Starting</span> <span class='info'>SSH Server...</span>",
-            "<span class='ok'>[  OK  ]</span> <span class='info'>Started lightcone.service - Not a cone</span>",
-            "<span class='ok'>[  OK  ]</span> <span class='info'>Started User Login Management - User Login Management</span>",
-            "<span class='ok'>[  OK  ]</span> <span class='info'>Started Hardware Monitoring - Hardware Monitoring</span>",
-            "<span class='starting'>Starting</span> <span class='info'>Printing Service...</span>",
-            "<span class='ok'>[  OK  ]</span> <span class='info'>Started Printing Service.</span>",
-            "<span class='info'>_</span>" // Курсор
-        ];
-
-        let i = 0;
-        function typeLine() {
-            if (i < lines.length) {
-                const lineElement = document.createElement('div');
-                lineElement.innerHTML = lines[i];
-                lineElement.classList.add('line');
-                outputElement.appendChild(lineElement);
-                outputElement.scrollTop = outputElement.scrollHeight; // Прокрутить до конца
-                i++;
-                setTimeout(typeLine, 100); // Задержка между строками
-            } else {
-                // Все строки выведены, перенаправляем на другую страницу
-                setTimeout(() => {
-                    window.location.href = 'https://take-me-to-the-beach.neocities.org/';
-                }, 0); // Задержка перед перенаправлением
-            }
-        }
-
-        document.addEventListener('DOMContentLoaded', typeLine);
-    </script>
+    <div style="text-align: center; margin-top: 50px; font-family: Arial, sans-serif;">
+        <h2>Перенаправление...</h2>
+        <p>Если перенаправление не произошло автоматически, <a href="https://lumina-beach.neocities.org/">нажмите здесь</a></p>
+    </div>
 </body>
 </html>
