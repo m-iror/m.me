@@ -5,18 +5,47 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Перенаправление...</title>
     
-    <!-- Мета-тег для перенаправления (работает мгновенно) -->
-    <meta http-equiv="refresh" content="0;url=https://xyzw.neocities.org/">
-    
-    <!-- JavaScript для перенаправления (дублирующий способ) -->
     <script>
-        window.location.replace("https://xyzw.neocities.org/");
+        // Функция для определения языка и перенаправления
+        function redirectBasedOnLanguage() {
+            // Получаем язык браузера
+            const userLanguage = navigator.language || navigator.userLanguage;
+            
+            // Проверяем, является ли язык русским
+            const isRussian = userLanguage.toLowerCase().startsWith('ru');
+            
+            // Определяем URL для перенаправления
+            const redirectUrl = isRussian 
+                ? "https://xyzw.neocities.org/" 
+                : "https://xyzw.neocities.org/en";
+            
+            // Выполняем перенаправление
+            window.location.replace(redirectUrl);
+        }
+        
+        // Запускаем перенаправление сразу после загрузки скрипта
+        redirectBasedOnLanguage();
     </script>
 </head>
 <body>
     <div style="text-align: center; margin-top: 50px; font-family: Arial, sans-serif;">
-        <h2>Перенаправление...</h2>
-        <p>Если перенаправление не произошло автоматически, <a href="https://xyzw.neocities.org/">нажмите здесь</a></p>
+        <h2 id="redirecting-text">Перенаправление...</h2>
+        <p id="manual-link">Если перенаправление не произошло автоматически, нажмите на соответствующую ссылку:</p>
+        <p>
+            <a href="https://xyzw.neocities.org/" style="margin-right: 20px;">Русский</a>
+            <a href="https://xyzw.neocities.org/en">English</a>
+        </p>
     </div>
+    
+    <script>
+        // Дополнительно обновляем текст на странице в зависимости от языка
+        const userLanguage = navigator.language || navigator.userLanguage;
+        const isRussian = userLanguage.toLowerCase().startsWith('ru');
+        
+        if (!isRussian) {
+            document.getElementById('redirecting-text').textContent = 'Redirecting...';
+            document.getElementById('manual-link').textContent = 'If the redirect did not happen automatically, click the appropriate link:';
+        }
+    </script>
 </body>
 </html>
